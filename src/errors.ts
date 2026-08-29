@@ -78,6 +78,23 @@ export class RateLimitError extends BessAIError {
   }
 }
 
+/**
+ * The organization's concurrent-session ceiling was reached (HTTP 429 with
+ * detail `concurrent_voice_limit_reached` / `concurrent_chat_limit_reached`).
+ * Unlike a request-rate 429, retrying immediately won't help — wait for an
+ * active call/chat to end, or raise the org's limit. Extends RateLimitError
+ * so existing handlers keep working.
+ */
+export class ConcurrentLimitError extends RateLimitError {
+  constructor(
+    message = "Concurrent session limit reached",
+    body?: Record<string, unknown>
+  ) {
+    super(message, undefined, body);
+    this.name = "ConcurrentLimitError";
+  }
+}
+
 export class InternalServerError extends BessAIError {
   constructor(
     message = "Internal server error",
@@ -145,6 +162,14 @@ export function raiseForStatus(
   }
 
   if (statusCode === 429) {
+    // Concurrency-pool 429s carry a machine-readable detail distinct from
+    // request-rate 429s.
+    if (
+      message === "concurrent_voice_limit_reached" ||
+      message === "concurrent_chat_limit_reached"
+    ) {
+      throw new ConcurrentLimitError(message, body);
+    }
     throw new RateLimitError(message, undefined, body);
   }
 

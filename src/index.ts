@@ -86,6 +86,7 @@ export {
   NotFoundError,
   ValidationError,
   RateLimitError,
+  ConcurrentLimitError,
   InternalServerError,
   ConnectionError,
   TimeoutError,
