@@ -50,6 +50,8 @@ export interface AgentVersion {
   enable_summary_generation?: boolean;
   knowledge_base_ids?: string[];
   mcp_config?: Record<string, unknown>;
+  /** MCP tools for the post-call analyst (separate from mcp_config). */
+  analytics_mcp_config?: Record<string, unknown>;
   native_tools_config?: Record<string, unknown>;
   created_at?: string;
 }
@@ -134,6 +136,8 @@ export interface AgentCreateParams {
   knowledge_base_ids?: string[];
   webhook_url?: string;
   mcp_config?: Record<string, unknown>;
+  /** MCP tools for the post-call analyst (separate from mcp_config). */
+  analytics_mcp_config?: Record<string, unknown>;
   native_tools_config?: Record<string, unknown>;
   post_call_analysis_config?: Record<string, unknown>;
 }
@@ -191,6 +195,8 @@ export interface AgentUpdateParams {
   knowledge_base_ids?: string[];
   webhook_url?: string;
   mcp_config?: Record<string, unknown>;
+  /** MCP tools for the post-call analyst (separate from mcp_config). */
+  analytics_mcp_config?: Record<string, unknown>;
   native_tools_config?: Record<string, unknown>;
   post_call_analysis_config?: Record<string, unknown>;
 }
