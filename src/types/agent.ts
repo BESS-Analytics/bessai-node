@@ -74,6 +74,8 @@ export interface AgentResponse {
   is_published: boolean;
   published_version?: number;
   agent_type?: string;
+  /** Speech-to-speech provider of the newest version; unset for an orchestration agent. */
+  realtime_provider?: string;
   agent_mode?: string;
   created_at?: string;
   updated_at?: string;
